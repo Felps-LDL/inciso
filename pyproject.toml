@@ -53,6 +53,7 @@ check = { sequence = ["lint", "fmt-check", "test"], help = "Tudo que o CI roda, 
 validar-perguntas = { cmd = "python -m inciso.avaliacao_validacao", help = "Confere eval/perguntas.csv contra o corpus" }
 ingerir = { cmd = "python -m inciso.ingestao", help = "Ingere os PDFs de corpus/ no banco" }
 chunkear = { cmd = "python -m inciso.chunking", help = "Gera os chunks de tamanho fixo no banco" }
+avaliar = { cmd = "python -m inciso.executor", help = "Mede o recall@5 e grava results/*.json" }
 embedar = { cmd = "python -m inciso.embeddings", help = "Gera os embeddings dos chunks no banco" }
 db = { cmd = "docker compose up -d --wait", help = "Sobe o Postgres + pgvector local" }
 db-parar = { cmd = "docker compose stop", help = "Para o Postgres local (mantém os dados)" }
