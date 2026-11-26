@@ -8,9 +8,11 @@ O nome vem de *inciso*, a menor subdivisão de um artigo normativo. É também a
 do projeto: dividir o texto pela estrutura do documento, e não por contagem de
 caracteres.
 
-> **Estado:** Fase 0 (fundação). Ainda não há nenhum número medido. A tabela de
-> resultados abaixo é o alvo, não uma promessa. Nenhum número entra aqui sem o
-> comando que o reproduz.
+> **Estado:** Fase 1 em andamento. A ingestão, o chunking de tamanho fixo, os
+> embeddings e a busca no pgvector estão prontos; o conjunto de avaliação está
+> sendo escrito. Ainda não há nenhum número medido. A tabela de resultados abaixo
+> é o alvo, não uma promessa. Nenhum número entra aqui sem o comando que o
+> reproduz.
 
 ## A tese
 
@@ -31,14 +33,28 @@ Três perguntas, cada uma com um número antes e outro depois:
 
 ## Resultados
 
-| Experimento | recall@5 | Tamanho médio do chunk | Comando |
-|---|---|---|---|
-| Chunking fixo, modelo base (Fase 1) | — | — | — |
-| Chunking estrutural, modelo base (Fase 2) | — | — | — |
-| Comparação de modelos (Fase 3) | — | — | — |
+| Experimento | recall@5 | Tamanho médio do chunk | Corpus (documentos / chunks) | Comando |
+|---|---|---|---|---|
+| Chunking fixo, modelo base (Fase 1) | — | — | — | — |
+| Chunking estrutural, modelo base (Fase 2) | — | — | — | — |
+| Comparação de modelos (Fase 3) | — | — | — | — |
 
 O tamanho do chunk aparece ao lado do recall porque chunk maior ganha recall de
 graça. Comparar estratégias sem ele seria enganoso.
+
+**Cada linha vale para um corpus específico.** O recall@5 depende dos
+distratores: com mais documentos parecidos no corpus, o trecho certo tem mais
+concorrentes no top-5, e o número cai sem que a estratégia tenha mudado. Por
+isso, cada execução de `uv run poe avaliar` grava em `results/*.json`:
+
+- o sha256 do `corpus/controle.csv`;
+- o número de documentos e de chunks;
+- o sha256 do `eval/perguntas.csv`;
+- o commit.
+
+Duas linhas só se comparam com o mesmo corpus e o mesmo conjunto de perguntas.
+Trocar o corpus invalida a comparação entre linhas: para comparar de novo, todas
+as linhas são medidas outra vez no corpus novo.
 
 ## Corpus
 
@@ -82,16 +98,23 @@ ficou para depois, em [`docs/backlog.md`](docs/backlog.md).
 
 ## Como rodar
 
-Requisitos: [uv](https://docs.astral.sh/uv/). Ele instala o Python certo
-sozinho.
+Requisitos: [uv](https://docs.astral.sh/uv/), que instala o Python certo
+sozinho, e um Postgres com pgvector, por um destes caminhos:
+
+- **Gerenciado** (ex.: Neon, plano gratuito): defina a variável `DATABASE_URL` com
+  a URL de conexão.
+- **Docker**: `uv run poe db` sobe o `compose.yaml`, com a mesma imagem do CI. Sem
+  `DATABASE_URL`, o código usa esse banco local.
 
 ```
 uv sync
 uv run poe check
 ```
 
-`poe check` roda o lint, a conferência de formatação e os testes, na mesma ordem
-do CI. Para ver as outras tarefas, use `uv run poe`.
+- `poe check` roda o lint, a conferência de formatação e os testes, na mesma ordem
+  do CI. Sem o banco no ar, os testes de integração são pulados localmente. No CI
+  eles são obrigatórios.
+- Para ver as outras tarefas, use `uv run poe`.
 
 ## Autores
 
