@@ -57,3 +57,24 @@ Implementação e teste montado à mão: `src/inciso/avaliacao.py` e
 - Converter o texto literal do CSV no intervalo de caracteres depende da
   normalização do texto extraído. Se a extração mudar, os intervalos são
   recalculados a partir do texto literal, e o gabarito continua valendo.
+
+## Adendo (2026-11-26): de trecho literal a intervalo
+
+- **Uma função só converte o trecho em intervalo:** `localizar_trecho`, em
+  `src/inciso/avaliacao.py`. Ela aplica ao trecho a mesma normalização de
+  caracteres da ingestão (`src/inciso/texto.py`) e compara ignorando todo espaço
+  em branco, porque quem copia do PDF troca `público-\nalvo` por `público- alvo`.
+  O validador do CI (`src/inciso/avaliacao_validacao.py`) e o cálculo do recall
+  usam essa mesma função: o que o CI aceita é exatamente o que a cobertura vai
+  procurar.
+- **Trecho ambíguo é erro.** Um trecho que aparece mais de uma vez no documento não
+  define um intervalo, e o recall dependeria de qual ocorrência fosse escolhida.
+- **Guarda obrigatório no executor do recall@k.** O CI valida os trechos contra o
+  texto extraído na hora do PDF, com a `versao_extracao()` atual. O recall procura
+  os trechos no texto guardado no banco. Se o banco foi ingerido com outra versão,
+  um trecho validado pode não casar, ou casar em outro lugar, e o número sai
+  errado sem aviso. Por isso, **o executor recusa rodar** quando algum documento do
+  banco tiver `versao_extracao` diferente de `versao_extracao()`, com uma mensagem
+  mandando rodar `uv run poe ingerir` antes. Ele também recusa quando um trecho do
+  gabarito não casar exatamente uma vez no texto do banco. Ele nunca conta isso
+  como recall 0.
