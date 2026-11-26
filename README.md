@@ -33,14 +33,28 @@ Três perguntas, cada uma com um número antes e outro depois:
 
 ## Resultados
 
-| Experimento | recall@5 | Tamanho médio do chunk | Comando |
-|---|---|---|---|
-| Chunking fixo, modelo base (Fase 1) | — | — | — |
-| Chunking estrutural, modelo base (Fase 2) | — | — | — |
-| Comparação de modelos (Fase 3) | — | — | — |
+| Experimento | recall@5 | Tamanho médio do chunk | Corpus (documentos / chunks) | Comando |
+|---|---|---|---|---|
+| Chunking fixo, modelo base (Fase 1) | — | — | — | — |
+| Chunking estrutural, modelo base (Fase 2) | — | — | — | — |
+| Comparação de modelos (Fase 3) | — | — | — | — |
 
 O tamanho do chunk aparece ao lado do recall porque chunk maior ganha recall de
 graça. Comparar estratégias sem ele seria enganoso.
+
+**Cada linha vale para um corpus específico.** O recall@5 depende dos
+distratores: com mais documentos parecidos no corpus, o trecho certo tem mais
+concorrentes no top-5, e o número cai sem que a estratégia tenha mudado. Por
+isso, cada execução de `uv run poe avaliar` grava em `results/*.json`:
+
+- o sha256 do `corpus/controle.csv`;
+- o número de documentos e de chunks;
+- o sha256 do `eval/perguntas.csv`;
+- o commit.
+
+Duas linhas só se comparam com o mesmo corpus e o mesmo conjunto de perguntas.
+Trocar o corpus invalida a comparação entre linhas: para comparar de novo, todas
+as linhas são medidas outra vez no corpus novo.
 
 ## Corpus
 
