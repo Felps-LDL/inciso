@@ -6,6 +6,9 @@ Assim o mesmo gabarito mede qualquer estratégia de chunking.
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from functools import lru_cache
+
+from inciso.texto import normalizar_caracteres
 
 LIMIAR_PADRAO = 0.5
 
@@ -32,6 +35,34 @@ class Avaliacao:
 
     gabarito: Sequence[Trecho]
     ranking: Sequence[Trecho]
+
+
+def localizar_trecho(texto: str, trecho: str) -> list[tuple[int, int]]:
+    """Todas as ocorrências do trecho literal no texto normalizado, como intervalos [inicio, fim).
+
+    A comparação ignora todo espaço em branco dos dois lados, e não só o repetido: a ingestão
+    junta "público-\\nalvo" em "público-alvo", e quem copia do PDF e troca a quebra por espaço
+    escreve "público- alvo". É a única função que converte o gabarito em intervalo: o validador
+    do CI e o cálculo do recall precisam aceitar exatamente os mesmos trechos.
+    """
+    agulha = "".join(normalizar_caracteres(trecho).split())
+    if not agulha:
+        raise ValueError("trecho vazio")
+    compacto, posicoes = _sem_espacos(texto)
+    ocorrencias: list[tuple[int, int]] = []
+    inicio = compacto.find(agulha)
+    while inicio != -1:
+        ocorrencias.append((posicoes[inicio], posicoes[inicio + len(agulha) - 1] + 1))
+        inicio = compacto.find(agulha, inicio + 1)
+    return ocorrencias
+
+
+@lru_cache(maxsize=8)
+def _sem_espacos(texto: str) -> tuple[str, tuple[int, ...]]:
+    # O mesmo documento é consultado por várias perguntas; recompactar 700 mil caracteres a
+    # cada uma custaria mais que a busca.
+    posicoes = tuple(i for i, c in enumerate(texto) if not c.isspace())
+    return "".join(texto[i] for i in posicoes), posicoes
 
 
 def caracteres_cobertos(alvo: Trecho, recuperados: Sequence[Trecho]) -> int:
