@@ -10,7 +10,6 @@ Uso: uv run poe ingerir
 import csv
 import hashlib
 import re
-import unicodedata
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -23,6 +22,7 @@ from pypdf import PdfReader
 
 from inciso.banco import Documento, aplicar_esquema, conectar, inserir_documento
 from inciso.corpus import validar_corpus
+from inciso.texto import normalizar_caracteres
 
 VERSAO_NORMALIZACAO = 2
 PASTA_CORPUS = Path("corpus")
@@ -66,9 +66,6 @@ NOTA_DE_ALTERACAO = re.compile(
     re.IGNORECASE,
 )
 LINK = re.compile(r"\s*<https?://[^>]*>")
-# Ligaduras tipográficas (ﬁ, ﬂ...) fazem "ﬁnanceiro" virar outra palavra para o tokenizador
-# e para quem compara com texto copiado do navegador.
-LIGADURAS = {cp: unicodedata.normalize("NFKC", chr(cp)) for cp in range(0xFB00, 0xFB07)}
 
 ExtrairPaginas = Callable[[Path], list[str]]
 
@@ -194,9 +191,7 @@ def ingerir_corpus(
 
 
 def _limpar(linha: str) -> str:
-    linha = unicodedata.normalize("NFC", linha).translate(LIGADURAS)
-    # Caracteres de uso privado são glifos de fonte sem significado (U+E5CE na CMN 4.966).
-    linha = "".join(c for c in linha if unicodedata.category(c) != "Co")
+    linha = normalizar_caracteres(linha)
     # split() sem argumento já trata NBSP e outros espaços Unicode como separador.
     return " ".join(linha.split())
 
