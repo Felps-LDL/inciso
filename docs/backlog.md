@@ -106,6 +106,23 @@ piloto de 5 perguntas é onde se calibram a regra e o limiar com o Emerson.
   ser **erro**. Aviso em log de CI que nunca reprova acaba ignorado. O
   `eval/README.md` já avisa o Emerson disso.
 
+### Primeira execução do executor (2026-11-26, fora do conjunto oficial)
+
+Com o `uv run poe avaliar` pronto, rodei no scratchpad, fora de `eval/`, só a
+pergunta-exemplo do guia ("Se acontecer algo grave com o fundo, quem tem que
+avisar os investidores?", gabarito no art. 64, caput, da CVM 175). Ela **errou**
+no top-5. Não é número: é uma pergunta só. Mas mostra duas falhas a conferir
+quando o piloto chegar:
+
+- **Diluição pelo corte fixo.** O chunk que contém o caput veio em 17º lugar
+  (similaridade de cosseno 0,846 contra 0,868 do 1º). Uns dois terços dele são o
+  fim do art. 63 (divulgação a prestadores de serviço), e o caput só aparece no
+  fim. É o caso que o chunking estrutural da Fase 2 deve corrigir.
+- **Gabarito incompleto.** O 1º lugar foi o § 2º do mesmo artigo ("deve ser
+  comunicado a todos os cotistas"), que também responde à pergunta. O exemplo do
+  guia deveria ter os dois trechos. Na revisão do piloto, conferir se cada
+  pergunta tem mais de uma resposta no documento.
+
 ### Tempo de CI da validação das perguntas
 
 A validação extrai do PDF, na hora, cada documento citado em `perguntas.csv`.
