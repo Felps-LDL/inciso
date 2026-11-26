@@ -28,11 +28,15 @@ Fase: **1** (em andamento na branch `fase-1`)
 Última coisa concluída (2026-11-26): ingestão, chunking `fixo-800-100`, embeddings com
 `multilingual-e5-base`, esquema e busca exata no pgvector, recall@k por cobertura de
 trecho (ADRs 0002 e 0003). Corpus piloto de 5 PDFs (PRs #4 e #5 mesclados).
-`eval/README.md` pronto; `eval/perguntas.csv` só com o cabeçalho, à espera do piloto
-de 5 perguntas do Emerson; validador `avaliacao_validacao.py` no CI. Banco: Neon via
-`DATABASE_URL` (o `compose.yaml` continua valendo para quem usa Docker local).
-Próximo: executor do recall@5, com o guarda de `versao_extracao` (adendo do ADR 0002).
-Depois do piloto de perguntas: calibrar o limiar de vocabulário e promover o aviso a erro.
+`eval/README.md` pronto, com o exemplo do guia em dois trechos; `eval/perguntas.csv` só
+com o cabeçalho, à espera do piloto de 5 perguntas do Emerson. Validador
+`avaliacao_validacao.py` no CI e executor `uv run poe avaliar` (guardas de
+`versao_extracao`, corpus e índice; `results/*.json` fixa o corpus medido). Banco: Neon
+via `DATABASE_URL` (o `compose.yaml` continua valendo para quem usa Docker local).
+Próximo: revisar o piloto de perguntas, calibrar o limiar de vocabulário e promover o
+aviso a erro; depois rodar `poe avaliar` com a árvore limpa e registrar o primeiro
+recall@5. O ideal é medir já no corpus maior: trocar o corpus depois invalida a
+comparação com a Fase 2.
 
 > Atualize estas duas linhas ao fim de cada sessão.
 
