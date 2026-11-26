@@ -7,11 +7,13 @@ from datetime import date
 from importlib.resources import files
 
 import psycopg
+from psycopg.conninfo import conninfo_to_dict
 
 from inciso.avaliacao import Trecho
 
 # Credencial de desenvolvimento do compose.yaml; o CI e quem quiser outro banco usam DATABASE_URL.
 URL_PADRAO = "postgresql://inciso:inciso@localhost:5432/inciso"
+TIMEOUT_CONEXAO = 10
 
 
 @dataclass(frozen=True)
@@ -44,7 +46,12 @@ def url_do_banco() -> str:
 
 
 def conectar(url: str | None = None) -> psycopg.Connection:
-    return psycopg.connect(url or url_do_banco())
+    parametros = conninfo_to_dict(url or url_do_banco())
+    # Sem timeout, o libpq espera para sempre quando o firewall descarta o pacote em vez de
+    # recusar a conexão (o Windows faz isso com o localhost sem Postgres). 10 s cobrem o
+    # Neon acordando de uma suspensão. Um connect_timeout na própria URL prevalece.
+    parametros.setdefault("connect_timeout", TIMEOUT_CONEXAO)
+    return psycopg.connect(**parametros)
 
 
 def aplicar_esquema(conn: psycopg.Connection) -> None:
