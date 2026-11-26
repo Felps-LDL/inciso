@@ -59,8 +59,10 @@ hora. Cada item diz o porquê, para não ser preciso redescobrir o motivo depois
 ### Formato do gabarito de avaliação (primeiro ADR da Fase 1)
 
 **Decidido no ADR 0002 e implementado em `src/inciso/avaliacao.py`.** Guia do
-Emerson em `eval/README.md`, com o formato de `eval/perguntas.csv`. Falta a
-validação no CI que o guia promete (doc_id existe, trecho achado no texto). MRR como métrica secundária, para capturar a
+Emerson em `eval/README.md`, com o formato de `eval/perguntas.csv`. Validação no
+CI feita em `src/inciso/avaliacao_validacao.py` (`uv run poe validar-perguntas`),
+e o guarda de `versao_extracao` do executor do recall está descrito no adendo do
+ADR 0002. MRR como métrica secundária, para capturar a
 posição dentro do top-k, só entra se a comparação das Fases 2 e 3 precisar dele.
 
 - O gabarito é **independente do chunking**: `doc_id` + **trecho literal** + a
@@ -94,6 +96,22 @@ trecho, a não ser termos técnicos sem sinônimo (por exemplo, "PLD/FT" e
 **Verificação mecânica:** um script calcula a fração de palavras da pergunta (sem
 stopwords) que aparecem no trecho, e sinaliza as perguntas acima de um limiar. O
 piloto de 5 perguntas é onde se calibram a regra e o limiar com o Emerson.
+
+- **Feito como aviso** em `src/inciso/avaliacao_validacao.py`, com limiar inicial
+  de 0,5. A fração é calculada sem radical: "divulgação" e "divulgar" contam como
+  palavras diferentes, então ela subestima a cópia. Os termos técnicos permitidos
+  ("cotista", "CVM") ainda contam.
+- **Gatilho de promoção:** quando o PR do piloto de 5 perguntas for aprovado, com o
+  limiar, as stopwords e a lista de termos técnicos calibrados, o aviso passa a
+  ser **erro**. Aviso em log de CI que nunca reprova acaba ignorado. O
+  `eval/README.md` já avisa o Emerson disso.
+
+### Tempo de CI da validação das perguntas
+
+A validação extrai do PDF, na hora, cada documento citado em `perguntas.csv`.
+Medido em 2026-11-26: 58 s para os 5 do piloto, 25 s só a CVM 175. Com 20 a 30
+normas citadas, o CI passa de vários minutos. Quando incomodar, use o cache do
+Actions com chave no sha256 do PDF e na `versao_extracao()`. Antes disso, não.
 
 **Alarme:** se o chunking ingênuo der recall@5 ≥ 0,9, ou o conjunto de avaliação
 está fácil demais, ou o corpus tem poucos distratores. Nesse caso, entram mais
