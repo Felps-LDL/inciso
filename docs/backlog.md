@@ -119,9 +119,9 @@ quando o piloto chegar:
   fim do art. 63 (divulgação a prestadores de serviço), e o caput só aparece no
   fim. É o caso que o chunking estrutural da Fase 2 deve corrigir.
 - **Gabarito incompleto.** O 1º lugar foi o § 2º do mesmo artigo ("deve ser
-  comunicado a todos os cotistas"), que também responde à pergunta. O exemplo do
-  guia deveria ter os dois trechos. Na revisão do piloto, conferir se cada
-  pergunta tem mais de uma resposta no documento.
+  comunicado a todos os cotistas"), que também responde à pergunta. **Corrigido:**
+  o exemplo do guia agora tem os dois trechos. Na revisão do piloto, conferir se
+  cada pergunta tem mais de uma resposta no documento.
 
 ### Tempo de CI da validação das perguntas
 

@@ -43,11 +43,18 @@ Por que é a parte mais importante:
 | `referencia` | onde o trecho está, para uma pessoa achar | `art. 64, caput` |
 | `trecho` | o texto que responde, copiado do documento **letra por letra** (seção 3) | ver abaixo |
 
-A linha completa do exemplo fica assim (é uma linha só, mesmo que a tela quebre):
+O exemplo completo fica assim. Cada linha é uma linha só, mesmo que a tela quebre:
 
 ```
 p001,"Se acontecer algo grave com o fundo, quem tem que avisar os investidores?",cvm-resolucao-175-2022,"art. 64, caput","O administrador é obrigado a divulgar qualquer fato relevante ocorrido ou relacionado ao funcionamento do fundo, da classe ou aos ativos integrantes da carteira, assim que dele tiver conhecimento"
+p001,"Se acontecer algo grave com o fundo, quem tem que avisar os investidores?",cvm-resolucao-175-2022,"art. 64, § 2º, I","§ 2º Qualquer fato relevante ocorrido ou relacionado ao funcionamento do fundo, da classe ou aos ativos da carteira deve ser: I – comunicado a todos os cotistas da classe afetada"
 ```
+
+São duas linhas porque a pergunta tem **duas respostas** no mesmo artigo: o
+caput diz quem avisa (o administrador), e o § 2º, inciso I, diz que o aviso vai
+para todos os cotistas. Com uma linha só, a busca que trouxesse o § 2º seria
+contada como erro, mesmo tendo achado uma resposta certa. Veja "Pergunta
+respondida por dois trechos", logo abaixo.
 
 **Sempre coloque `pergunta`, `referencia` e `trecho` entre aspas.** Quase
 sempre esses textos têm vírgula, e a vírgula separa as colunas. Com aspas, o CSV
