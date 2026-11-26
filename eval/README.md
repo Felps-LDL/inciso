@@ -224,9 +224,31 @@ O check do PR confere duas coisas em cada linha:
 - se o trecho existe **de verdade** dentro do documento, letra por letra, ignorando
   só os espaços e as quebras de linha.
 
+Ele também confere se o trecho aparece **uma vez só** no documento. Se aparecer
+mais de uma vez, o programa não sabe qual das duas é a resposta: aumente o trecho
+com uma frase vizinha.
+
 Se o check ficar vermelho, a mensagem diz qual pergunta e qual é o problema. O
 caso mais comum é um trecho com uma letra diferente do documento, ou com um
-pedaço do cabeçalho de página que veio junto na cópia (seção 3).
+pedaço do cabeçalho de página que veio junto na cópia (seção 3). A mensagem
+mostra até onde o trecho casou e onde começa a diferença.
 
-O check **não** confere se a pergunta é boa. Isso é a revisão do Felipe, e é
-para isso que serve o piloto.
+Para conferir antes de abrir o PR, rode no terminal, dentro da pasta do projeto:
+
+```
+uv run poe validar-perguntas
+```
+
+### O aviso de palavras copiadas
+
+O check também conta quantas palavras importantes da pergunta aparecem no trecho
+(seção 4). Quando é metade ou mais, ele mostra um **AVISO** com as palavras
+repetidas. Por enquanto o aviso não deixa o check vermelho: o limite ainda vai ser
+ajustado com as 5 perguntas do piloto.
+
+**Depois do piloto, o aviso passa a deixar o check vermelho.** Aviso que nunca
+reprova acaba ignorado. A partir daí, pergunta acima do limite volta para ser
+reescrita.
+
+O check não confere se a pergunta é boa em tudo o mais (se é clara, se tem uma
+resposta só). Isso é a revisão do Felipe.
