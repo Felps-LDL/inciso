@@ -24,11 +24,15 @@ Então velocidade no código e cuidado nos conceitos de recuperação.
 
 ## Estado atual
 
-Fase: **1** (em andamento, PR #3 em rascunho)
-Última coisa concluída (2026-11-12): recall@k por cobertura de trecho (ADR 0002) e
-Postgres + pgvector com busca exata (ADR 0003); banco local no Neon via `DATABASE_URL`.
-Próximo: teste de extração de texto dos PDFs, com o piloto do Emerson (CVM 175 já
-enviada na branch `corpus/primeiro-documento`, ainda sem PR).
+Fase: **1** (em andamento na branch `fase-1`)
+Última coisa concluída (2026-11-26): ingestão, chunking `fixo-800-100`, embeddings com
+`multilingual-e5-base`, esquema e busca exata no pgvector, recall@k por cobertura de
+trecho (ADRs 0002 e 0003). Corpus piloto de 5 PDFs (PRs #4 e #5 mesclados).
+`eval/README.md` pronto; `eval/perguntas.csv` só com o cabeçalho, à espera do piloto
+de 5 perguntas do Emerson; validador `avaliacao_validacao.py` no CI. Banco: Neon via
+`DATABASE_URL` (o `compose.yaml` continua valendo para quem usa Docker local).
+Próximo: executor do recall@5, com o guarda de `versao_extracao` (adendo do ADR 0002).
+Depois do piloto de perguntas: calibrar o limiar de vocabulário e promover o aviso a erro.
 
 > Atualize estas duas linhas ao fim de cada sessão.
 

@@ -8,9 +8,11 @@ O nome vem de *inciso*, a menor subdivisão de um artigo normativo. É também a
 do projeto: dividir o texto pela estrutura do documento, e não por contagem de
 caracteres.
 
-> **Estado:** Fase 0 (fundação). Ainda não há nenhum número medido. A tabela de
-> resultados abaixo é o alvo, não uma promessa. Nenhum número entra aqui sem o
-> comando que o reproduz.
+> **Estado:** Fase 1 em andamento. A ingestão, o chunking de tamanho fixo, os
+> embeddings e a busca no pgvector estão prontos; o conjunto de avaliação está
+> sendo escrito. Ainda não há nenhum número medido. A tabela de resultados abaixo
+> é o alvo, não uma promessa. Nenhum número entra aqui sem o comando que o
+> reproduz.
 
 ## A tese
 
